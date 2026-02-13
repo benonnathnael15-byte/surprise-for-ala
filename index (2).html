@@ -1,0 +1,255 @@
+from benon🤓, to my love ala💗
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffe5ec;
+            --card: #ffffff;
+            --primary: #ff4d6d;
+            --secondary: #ff758f;
+            --text: #4a4a4a;
+            --shadow: rgba(255, 77, 109, 0.2);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        /* The Device Frame */
+        .device {
+            width: 90vw;
+            max-width: 400px;
+            height: 80vh;
+            background: var(--card);
+            border: 12px solid #333;
+            border-radius: 40px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Smooth Page Transitions */
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--primary); margin: 10px 0; }
+        p { color: var(--text); line-height: 1.6; }
+
+        /* Buttons */
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 1rem;
+        }
+
+        #yes-btn {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px var(--shadow);
+            z-index: 10;
+        }
+
+        #no-btn {
+            background: #eee;
+            color: #888;
+            position: relative;
+        }
+
+        /* Gift Items */
+        .gift-grid { width: 100%; display: grid; gap: 10px; margin-top: 20px; }
+        .gift-item {
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .gift-item:hover { border-color: var(--secondary); transform: translateY(-3px); }
+
+        /* Custom Modal */
+        #modal-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            width: 80%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+
+.heart-main {
+            font-size: 80px;
+            cursor: pointer;
+            filter: drop-shadow(0 5px 10px var(--shadow));
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="device">
+    <div id="p1" class="page active">
+        <div class="heart-main" onclick="nextPage('p2')">🎁</div>
+        <h1>You have a message</h1>
+        <p>Tap the gift to unlock it...</p>
+    </div>
+
+    <div id="p2" class="page">
+        <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZGI1Y2ZkYmU5ODc0Y2VlYmU5ZjY5ZjY5ZjY5ZjY5ZjY5ZjY5ZjY5JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/K97ba8VpY8rR6/giphy.gif" width="150">
+        <h1>Will you be my Valentine?</h1>
+        <div class="btn-container" id="main-btns">
+            <button id="yes-btn" onclick="celebrate()">YES!</button>
+            <button id="no-btn" onmouseover="dodge()" onclick="dodge()">No</button>
+        </div>
+    </div>
+
+    <div id="p3" class="page">
+        <h1>Yay! ❤️</h1>
+        <p>I knew you'd say yes! Here are your treats:</p>
+        <div class="gift-grid">
+            <div class="gift-item" onclick="openModal('✉️ Love Note', 'I appreciate every moment with you. You make my world so much brighter!')">
+                <span>✉️</span> A Letter for You
+            </div>
+            <div class="gift-item" onclick="openModal('💐 Virtual Bouquet', 'A bouquet of 1,000 digital roses that will never fade, just like my love for you!')">
+                <span>💐</span> Spring Flowers
+            </div>
+            <div class="gift-item" onclick="openModal('🎫 Date Coupon', 'This coupon is valid for one romantic dinner at your favorite spot. No expiration date!')">
+                <span>🎫</span> Secret Coupon
+            </div>
+        </div>
+        <button onclick="location.reload()" style="margin-top:20px; font-size: 0.8rem; background: none; color: #aaa;">Replay</button>
+    </div>
+
+    <div id="modal-overlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h2 id="modal-title" style="font-family:'Dancing Script'; color:var(--primary)"></h2>
+            <p id="modal-body"></p>
+            <button onclick="closeModal()" style="background:var(--secondary); color:white; width:100%">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let yesSize = 1;
+    let noScale = 1;
+
+    function nextPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function dodge() {
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        
+        // 1. Make the "No" button move inside the container
+        const x = Math.random() * 150 - 75;
+        const y = Math.random() * 150 - 75;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+        // 2. Make the "Yes" button GROW
+        yesSize += 0.2;
+        yesBtn.style.transform = `scale(${yesSize})`;
+        
+        // 3. Optional: Change No button text
+        const phrases = ["Are you sure?", "Think again!", "Pshhh", "Try again", "Wrong button!", "Really?"];
+        noBtn.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+    }
+
+    function celebrate() {
+        nextPage('p3');
+        const duration = 5 * 1000;
+        const animationEnd = Date.now() + duration;
+        const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+const interval = setInterval(function() {
+            const timeLeft = animationEnd - Date.now();
+            if (timeLeft <= 0) return clearInterval(interval);
+            const particleCount = 50 * (timeLeft / duration);
+            confetti({...defaults, particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } });
+        }, 250);
+    }
+
+    function openModal(title, body) {
+        document.getElementById('modal-title').innerText = title;
+        document.getElementById('modal-body').innerText = body;
+        document.getElementById('modal-overlay').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('modal-overlay').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
